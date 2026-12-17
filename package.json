@@ -1,0 +1,21 @@
+{
+  "name": "adda",
+  "version": "1.0.0",
+  "description": "Multiplayer oral games: Atlas, Antakshari, NPAT, Chinese Whisper, Heads Up, RTS, Word Chain",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/simulate.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
