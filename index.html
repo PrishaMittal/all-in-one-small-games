@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adda — games you play out loud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪔</text></svg>" />
+</head>
+<body>
+  <!-- HOME -->
+  <main id="home" class="screen">
+    <header class="hero">
+      <div class="logo">adda<span>.</span></div>
+      <p class="tag">Atlas, Antakshari, Name-Place-Animal-Thing, Chinese Whisper &amp; more:<br>the games you play out loud with friends, now online.</p>
+      <label class="name-field">Your name
+        <input id="name" maxlength="20" placeholder="e.g. Pinky" autocomplete="nickname" />
+      </label>
+    </header>
+    <section class="panels">
+      <article class="panel text-panel">
+        <div class="panel-icon">💬</div>
+        <h2>Text rooms</h2>
+        <p>Everyone types. Great when you're in different places or can't talk. <b>Up to 15 players</b> (team games up to 20).</p>
+        <button class="btn big" data-create="text">Create text room</button>
+        <form class="join" data-join="text"><input placeholder="Room code" maxlength="4" /><button class="btn ghost">Join</button></form>
+      </article>
+      <article class="panel voice-panel">
+        <div class="panel-icon">🎙️</div>
+        <h2>Voice rooms</h2>
+        <p>Built-in voice chat. Sing, shout and whisper for real. <b>Up to 10 players</b> (team games like Heads Up up to 20).</p>
+        <button class="btn big" data-create="voice">Create voice room</button>
+        <form class="join" data-join="voice"><input placeholder="Room code" maxlength="4" /><button class="btn ghost">Join</button></form>
+      </article>
+    </section>
+    <section class="game-strip" id="game-strip"></section>
+    <p id="home-error" class="error"></p>
+  </main>
+
+  <!-- ROOM -->
+  <main id="room" class="screen hidden">
+    <header class="topbar">
+      <div class="logo small">adda<span>.</span></div>
+      <div class="room-meta">
+        <span id="mode-badge" class="badge"></span>
+        <button id="copy-link" class="code-chip" title="Copy invite link">Room <b id="room-code"></b> <span>🔗 copy invite</span></button>
+      </div>
+      <button id="leave" class="btn ghost small">Leave</button>
+    </header>
+    <div class="layout">
+      <aside class="side">
+        <h3>Players <span id="pcount"></span></h3>
+        <ul id="players"></ul>
+        <div id="voice-box" class="voice-box hidden">
+          <button id="voice-join" class="btn">🎧 Join voice</button>
+          <div id="voice-controls" class="hidden">
+            <button id="voice-mute" class="btn">🎙️ Mute</button>
+            <button id="voice-leave" class="btn ghost small">Leave voice</button>
+          </div>
+          <p id="voice-note" class="muted small"></p>
+        </div>
+      </aside>
+      <section id="game" class="stage"></section>
+      <aside class="chat">
+        <h3>Chat</h3>
+        <div id="chat-log"></div>
+        <form id="chat-form"><input id="chat-input" maxlength="300" placeholder="Say something…" autocomplete="off" /><button class="btn small">Send</button></form>
+      </aside>
+    </div>
+  </main>
+  <div id="toast"></div>
+  <div id="audio-sink" hidden></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/voice.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
